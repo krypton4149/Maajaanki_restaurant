@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Maa Jaanki Restaurant
 
-## Getting Started
+Marketing site for **Maa Jaanki** — heritage dining, menu, gallery, reservations (WhatsApp), and contact. Built with [Next.js](https://nextjs.org/) App Router.
 
-First, run the development server:
+**Repository:** [github.com/krypton4149/Maajaanki_restaurant](https://github.com/krypton4149/Maajaanki_restaurant)
+
+## Tech stack
+
+- **Next.js** 16 (App Router, static pages where applicable)
+- **React** 19
+- **TypeScript**
+- **Tailwind CSS** v4 (`@import "tailwindcss"` + `@theme` in `app/globals.css`)
+- **next/image** for optimized images from `public/images/`
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # production build
+npm run start   # run production server locally
+npm run lint    # ESLint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+| Path | Purpose |
+|------|--------|
+| `app/` | Routes: home, menu, heritage, the-thali, gallery, contact, reservations, legal pages |
+| `components/` | UI sections (header, footer, menu, heritage, contact, reservations, gallery) |
+| `public/images/` | **Source assets** for the site (PNGs/SVGs). Served as static files at `/images/...` |
 
-To learn more about Next.js, take a look at the following resources:
+Favicon: `app/icon.svg` (branded mark).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Images on production (Vercel)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All imagery lives under **`public/images/`** and is referenced in code as **`/images/filename.png`**. That folder is committed to Git so Vercel receives the same files on every deploy — no separate “upload images” step is required as long as you deploy from this repo.
+
+Tips for sharp, fast images:
+
+1. **Deploy from GitHub** — Vercel clones the repo including `public/images/`.
+2. **`next/image`** — Already used across the app; Vercel’s image optimization applies in production.
+3. **Large PNGs** — Current assets are a few MB each (fine for Git and Vercel). If you add much larger files, consider compressing or switching to WebP/AVIF for faster loads.
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push this repository to GitHub (see below).
+2. In [Vercel](https://vercel.com/new), **Import** the GitHub project `krypton4149/Maajaanki_restaurant`.
+3. Framework preset: **Next.js** (auto-detected). Build: `npm run build`, output: default (`.next`).
+4. Install command: `npm install`. No extra env vars required for a static marketing build unless you add analytics or APIs later.
+5. Deploy — production URL will serve all routes and **`/images/*`** from `public/`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Push to GitHub
+
+From the project root (after [GitHub authentication](https://docs.github.com/en/get-started/getting-started-with-git/caching-your-github-credentials-in-git)):
+
+```bash
+git remote add origin https://github.com/krypton4149/Maajaanki_restaurant.git
+git branch -M main
+git push -u origin main
+```
+
+If the remote already exists, use `git remote set-url origin https://github.com/krypton4149/Maajaanki_restaurant.git` instead.
+
+---
+
+© Maa Jaanki. Site content and branding belong to the restaurant.
