@@ -94,13 +94,13 @@ export function Header() {
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <Link
             href="/reservations"
-            className="hidden bg-brand-dark px-5 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-brand-bg transition-opacity hover:opacity-90 md:inline-block"
+            className="hidden rounded-sm bg-brand-dark px-5 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-brand-bg transition-opacity hover:opacity-90 md:inline-block"
           >
             Reservations
           </Link>
           <Link
             href="/reservations"
-            className="inline-flex border border-brand-dark bg-brand-dark px-3 py-2 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-bg transition-opacity hover:opacity-90 md:hidden"
+            className="inline-flex rounded-sm border border-brand-dark bg-brand-dark px-3 py-2 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-bg transition-opacity hover:opacity-90 md:hidden"
           >
             Reserve
           </Link>
@@ -171,7 +171,7 @@ export function Header() {
               <Link
                 href="/reservations"
                 onClick={() => setOpen(false)}
-                className="flex w-full items-center justify-center bg-brand-dark py-3.5 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-brand-bg transition-opacity hover:opacity-90"
+                className="flex w-full items-center justify-center rounded-sm bg-brand-dark py-3.5 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-brand-bg transition-opacity hover:opacity-90"
               >
                 Reservations
               </Link>
